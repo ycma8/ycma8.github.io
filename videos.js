@@ -1,0 +1,73 @@
+// The first demo in each project is shown initially. See README.md to add a clip.
+window.robotVideos = [
+  {
+    project: "lab-robot",
+    title: "Anomaly detection · 4×",
+    mp4: "./media/scibot.mp4",
+    poster: "./media/scibot.jpg",
+    duration: "0:35",
+  },
+  {
+    project: "plate-transfer",
+    title: "Grasping (left) and placement (right)",
+    mp4: "./media/transfer.mp4",
+    poster: "./media/transfer.jpg",
+    duration: "0:12",
+  },
+  {
+    project: "plate-placement",
+    title: "Instrument loading",
+    mp4: "./media/instrument.mp4",
+    poster: "./media/instrument.jpg",
+    duration: "0:09",
+  },
+  {
+    project: "plate-placement",
+    title: "ROKAE placement",
+    mp4: "./media/rokae-placement.mp4",
+    poster: "./media/rokae-placement.jpg",
+    duration: "0:15",
+  },
+  {
+    project: "plate-placement",
+    title: "ROKAE grasping",
+    mp4: "./media/rokae-grasp.mp4",
+    poster: "./media/rokae-grasp.jpg",
+    duration: "0:14",
+  },
+  {
+    project: "plate-placement",
+    title: "Franka trials",
+    mp4: "./media/franka.mp4",
+    poster: "./media/franka.jpg",
+    duration: "0:12",
+  },
+  {
+    project: "crucible-transfer",
+    title: "Crucible transfer · 2× speed",
+    mp4: "./media/crucible.mp4",
+    poster: "./media/crucible.jpg",
+    duration: "0:12",
+  },
+  {
+    project: "lab-vision",
+    title: "Tracking plates and holders in a tabletop test",
+    mp4: "./media/tracking.mp4",
+    poster: "./media/tracking.jpg",
+    duration: "0:06",
+  },
+  {
+    project: "simulation",
+    title: "Isaac Sim · Head and wrist cameras",
+    mp4: "./media/simulation.mp4",
+    poster: "./media/simulation.jpg",
+    duration: "0:07",
+  },
+  {
+    project: "visual-memory",
+    title: "FPP and π₀.₅ on the block task · 2× speed",
+    mp4: "./media/memory.mp4",
+    poster: "./media/memory.jpg",
+    duration: "0:21",
+  },
+];

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yuchi Ma, Robot Learning Lead at Corenetic AI. Projects in bimanual manipulation, visual memory, and laboratory automation.">
+  <title>Yuchi Ma · Robot Learning</title>
+  <link rel="icon" href="./assets/profile.jpg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./videos.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <h1>Yuchi Ma</h1>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" aria-label="About">
+        <a class="portrait" href="./assets/yuchi-ma-mountains.jpg" target="_blank" rel="noopener" aria-label="View the full photo of Yuchi Ma in the mountains">
+          <img src="./assets/yuchi-ma-mountains.jpg" alt="Yuchi Ma in a meadow with snowcapped mountains behind him" width="1395" height="1080">
+        </a>
+        <div class="bio">
+          <p>
+            I’m Yuchi Ma, the Robot Learning Lead at <a href="https://www.corenetic.ai/">Corenetic AI</a> in Shanghai. I work on dexterous manipulation for laboratory automation, from collecting data and training policies to deploying them on real robots.
+          </p>
+          <p>
+            I’m particularly interested in manipulation policies that generalize to new environments, handle partial observability, and recover from unexpected disturbances. Previously, I worked on perception and simulation for autonomous driving at NIO.
+          </p>
+        </div>
+        <address class="contacts">
+          <span class="contact"><img src="./assets/location-dot.svg" alt="">Shanghai, China</span>
+          <a class="contact" href="mailto:ycmamyc@gmail.com"><img src="./assets/envelope.svg" alt="">ycmamyc@gmail.com</a>
+          <a class="contact" href="https://github.com/ycma8"><img src="./assets/github.svg" alt="">GitHub</a>
+        </address>
+      </section>
+
+      <section id="projects" aria-labelledby="project-title">
+        <h2 id="project-title">Projects</h2>
+        <article class="project" id="lab-robot">
+          <div class="project-copy">
+            <h3>Bimanual pipetting and plate loading</h3>
+            <p>I led policy training and deployment for SciBot at the 2026 World Robot Conference (WRC). SciBot completed the full sequence in <strong>over 95% of trials</strong>. The same policy worked at new venues without on-site fine-tuning. In the video, SciBot pauses when the operator removes the sample tube and resumes when the operator puts it back.</p>
+          </div>
+          <figure>
+            <div class="photos">
+              <img src="./assets/laboratory.webp" alt="Laboratory robot" width="1280" height="719" loading="lazy">
+              <img src="./assets/pipetting.jpg" alt="Bimanual liquid handling" width="632" height="356" loading="lazy">
+            </div>
+            <figcaption>Platform illustrations from <a href="https://www.corenetic.ai/">Corenetic AI</a></figcaption>
+          </figure>
+          <div class="event-photos" data-photos>
+            <a href="./media/scibot-sjtu.jpg" aria-label="SciBot demonstration for the president of Shanghai Jiao Tong University">
+              <img src="./media/scibot-sjtu.jpg" alt="Visitors watching SciBot demonstrate pipetting in the lab" width="1620" height="1080" loading="lazy">
+              <span>Demo for SJTU’s president</span>
+            </a>
+            <a href="./media/scibot-ciif-2026.jpg" aria-label="SciBot at the 2026 China International Industry Fair (CIIF)">
+              <img src="./media/scibot-ciif-2026.jpg" alt="SciBot with a pipette at the Shanghai Jiao Tong University exhibition booth" width="2805" height="1871" loading="lazy">
+              <span>SciBot at CIIF 2026</span>
+            </a>
+            <div class="media-pager" hidden>
+              <button type="button" aria-label="Previous slide">‹</button>
+              <span role="status" aria-atomic="true"></span>
+              <button type="button" aria-label="Next slide">›</button>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="plate-transfer">
+          <div class="project-copy">
+            <h3>Mobile well-plate transfer</h3>
+            <p>At WRC 2026, a mobile robot transferred well plates of different sizes between two workstations with a <strong>95% pick-and-place success rate</strong>. I led the development and testing of its grasping and placement policies.</p>
+          </div>
+          <figure>
+            <div class="photos">
+              <img src="./assets/well-plate.jpg" alt="Grasping a well plate" width="416" height="234" loading="lazy">
+              <img src="./assets/plate-loading.jpg" alt="Loading a plate into an instrument" width="416" height="234" loading="lazy">
+            </div>
+            <figcaption>Platform illustrations from <a href="https://www.corenetic.ai/">Corenetic AI</a></figcaption>
+          </figure>
+        </article>
+        <article class="project" id="plate-placement">
+          <div class="project-copy">
+            <h3>Precision well-plate handling</h3>
+            <p>For Bota Bio, I trained and deployed a policy to load well plates into instruments. Despite limited visibility inside the instruments, it succeeded in <strong>98% of attempts</strong>. A separate placement task requiring millimeter precision had a <strong>94% success rate</strong>. I also tested grasping on ROKAE and Franka arms across plate types, surfaces, and table heights.</p>
+          </div>
+        </article>
+        <article class="project" id="crucible-transfer">
+          <div class="project-copy">
+            <h3>Evaluating manipulation policies on real robots</h3>
+            <p>I co-designed a benchmark covering <strong>22 tasks</strong> for handling well plates and operating instrument doors and lids. I built tools to compare success rates and completion times and to replay failed trials. The video shows a separate crucible placement test from our comparison of Qwen‑OFT and π<sub>0.5</sub>.</p>
+          </div>
+        </article>
+        <article class="project" id="lab-vision">
+          <div class="project-copy">
+            <h3>Perception for lab automation</h3>
+            <p>I built a platform for labeling lab images, training models, and evaluating their predictions. To distinguish clear well plates from their holders, I trained a DINOv3 model that combines three consecutive frames. It achieved <strong>70.9% mask mAP</strong> on held-out images of lab equipment.</p>
+            <div class="rack-example" data-photos>
+              <a href="./media/tube-racks.png" aria-label="Keypoint detection on two tube racks">
+                <img src="./media/tube-racks.png" alt="Rack corners, tube positions and a capped tube marked in a gripper camera view" width="931" height="681" loading="lazy">
+              </a>
+              <p><strong>Tube rack detection</strong>In a separate test, our team used keypoints to locate the corners and slots of two different racks.</p>
+            </div>
+          </div>
+        </article>
+        <article class="project" id="simulation">
+          <div class="project-copy">
+            <h3>Simulated training data for plate placement</h3>
+            <p>I built an Isaac Sim pipeline to generate training data from real robot motions by varying plate heights and starting positions. On 50 held-out real demonstrations, adding simulated data to training reduced 3D position prediction error by <strong>8.9%</strong> compared with training on real data alone.</p>
+          </div>
+        </article>
+        <article class="project" id="visual-memory">
+          <div class="project-copy">
+            <h3>Visual memory for manipulation</h3>
+            <p>The robot must shake a block once to each side, then set it down. I developed the Full-History Patch Policy (FPP) to use past camera views to decide when to stop. FPP succeeded in <strong>19 of 20 trials</strong>, compared with 0 of 20 for π<sub>0.5</sub> using only the current views.</p>
+          </div>
+        </article>
+        <section id="demos" aria-labelledby="demos-title" hidden>
+          <h3 id="demos-title">Robot videos</h3>
+          <div id="videos"></div>
+        </section>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <article class="school">
+          <div>
+            <h3>Peking University</h3>
+            <p>M.Eng. in Mechanical Engineering, College of Engineering</p>
+            <p class="dates">Sep 2021 – Jun 2024</p>
+          </div>
+          <img src="./assets/pku.png" alt="" width="92" height="92">
+        </article>
+        <article class="school">
+          <div>
+            <h3>Shanghai Jiao Tong University</h3>
+            <p>B.Eng. in Automation, School of Electronic Information and Electrical Engineering</p>
+            <p class="dates">Sep 2014 – Jun 2018</p>
+          </div>
+          <img src="./assets/sjtu.png" alt="" width="92" height="92">
+        </article>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl class="skills">
+          <dt>Programming and tools</dt>
+          <dd>Python, C++, Bash, Linux, Git, Docker, CMake</dd>
+          <dt>Robot learning and perception</dt>
+          <dd>PyTorch, DeepSpeed, Transformers, LeRobot, OpenPI, DINOv3, RoMa, OpenCV</dd>
+          <dt>Robotics and deployment</dt>
+          <dd>ROS 2, Isaac Sim, MCAP, ONNX, TensorRT, TorchScript, Jetson AGX Orin</dd>
+        </dl>
+      </section>
+
+      <section id="resume" aria-labelledby="resume-title">
+        <h2 id="resume-title">Resume</h2>
+        <div class="resume-links">
+          <a href="./assets/resume-en.pdf" hreflang="en" target="_blank" rel="noopener">English resume (PDF)</a>
+          <a href="./assets/resume-zh.pdf" hreflang="zh-CN" target="_blank" rel="noopener">Chinese resume (PDF)</a>
+        </div>
+        <details id="work">
+          <summary>Experience</summary>
+          <ul class="experience">
+            <li>
+              <h3>Corenetic AI</h3>
+              <span class="dates">Oct 2025 – Present</span>
+              <p>Robot Learning Engineer, then Robot Learning Lead</p>
+            </li>
+            <li>
+              <h3>NIO · firefly Autonomous Driving</h3>
+              <span class="dates">Jul 2024 – Jul 2025</span>
+              <p>Perception and Simulation Algorithm Engineer</p>
+            </li>
+            <li>
+              <h3>SenseTime</h3>
+              <span class="dates">Jan 2022 – Apr 2022</span>
+              <p>Framework Development Intern</p>
+            </li>
+            <li>
+              <h3>Shanghai FANUC Robotics</h3>
+              <span class="dates">Jul 2018 – Jan 2020</span>
+              <p>Electrical Design Engineer</p>
+            </li>
+          </ul>
+        </details>
+      </section>
+    </main>
+  </div>
+  <dialog id="photo-viewer" aria-labelledby="photo-caption">
+    <img alt="">
+    <div class="photo-controls">
+      <button type="button" aria-label="Previous photo">‹</button>
+      <p id="photo-caption" aria-live="polite"></p>
+      <button type="button" aria-label="Next photo">›</button>
+    </div>
+    <button class="photo-close" type="button" aria-label="Close photo" autofocus>×</button>
+  </dialog>
+</body>
+</html>
