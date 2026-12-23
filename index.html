@@ -6,8 +6,8 @@
   <meta name="description" content="Yuchi Ma, Robot Learning Lead at Corenetic AI. Projects in bimanual manipulation, visual memory, and laboratory automation.">
   <title>Yuchi Ma · Robot Learning</title>
   <link rel="icon" href="./assets/profile.jpg">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./videos.js"></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script defer src="./videos.js?v=2"></script>
   <script defer src="./site.js"></script>
 </head>
 <body>
@@ -118,9 +118,34 @@
         </article>
         <article class="project" id="visual-memory">
           <div class="project-copy">
-            <h3>Visual memory for manipulation</h3>
-            <p>The robot must shake a block once to each side, then set it down. I developed the Full-History Patch Policy (FPP) to use past camera views to decide when to stop. FPP succeeded in <strong>19 of 20 trials</strong>, compared with 0 of 20 for π<sub>0.5</sub> using only the current views.</p>
+            <h3>Robot memory and one-shot imitation</h3>
+            <p>I developed the Full-History Patch Policy (FPP) architecture and trained separate policies for two simulation benchmarks.</p>
+            <p>On LIBERO-Mem, past camera views helped the robot track its progress. The two-camera policy’s strict success rate fell from <strong>62.0% to 0%</strong> when I removed past frames at test time.</p>
+            <p>On LIBERO-Gen Spatial Combination, one demonstration helped the robot identify the task. Success stayed near <strong>80%</strong> when I swapped in another example of the same task, but fell to <strong>4.6%</strong> when I showed a different task.</p>
+            <p class="fpp-links"><a href="https://github.com/ycma8/fpp-unified/blob/main/docs/paper.pdf">Paper (PDF)</a> · <a href="https://github.com/ycma8/fpp-unified">Code and results</a></p>
           </div>
+          <figure class="fpp-results" aria-label="FPP simulation results">
+            <table>
+              <caption>LIBERO-Mem <span>Strict success · 200 trials</span></caption>
+              <thead>
+                <tr><th scope="col">History</th><th scope="col">Front</th><th scope="col">Front + wrist</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Full history</th><td style="--rate:61.5%">61.5%</td><td style="--rate:62%">62.0%</td></tr>
+                <tr><th scope="row">Last second</th><td style="--rate:7%">7.0%</td><td style="--rate:5%">5.0%</td></tr>
+                <tr><th scope="row">Current only</th><td style="--rate:0%">0%</td><td style="--rate:0%">0%</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>LIBERO-Gen <span>Success · 500 trials</span></caption>
+              <tbody>
+                <tr><th scope="row">Matched demo</th><td style="--rate:79.4%">79.4%</td></tr>
+                <tr><th scope="row">Same task, new demo</th><td style="--rate:79.8%">79.8%</td></tr>
+                <tr><th scope="row">Time-shifted actions</th><td style="--rate:62%">62.0%</td></tr>
+                <tr><th scope="row">Wrong task</th><td style="--rate:4.6%">4.6%</td></tr>
+              </tbody>
+            </table>
+          </figure>
         </article>
         <section id="demos" aria-labelledby="demos-title" hidden>
           <h3 id="demos-title">Robot videos</h3>

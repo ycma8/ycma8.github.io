@@ -63,11 +63,4 @@ window.robotVideos = [
     poster: "./media/simulation.jpg",
     duration: "0:07",
   },
-  {
-    project: "visual-memory",
-    title: "FPP and π₀.₅ on the block task · 2× speed",
-    mp4: "./media/memory.mp4",
-    poster: "./media/memory.jpg",
-    duration: "0:21",
-  },
 ];
