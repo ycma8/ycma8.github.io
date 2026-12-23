@@ -63,4 +63,11 @@ window.robotVideos = [
     poster: "./media/simulation.jpg",
     duration: "0:07",
   },
+  {
+    project: "visual-memory",
+    title: "LIBERO-Gen · Early RGB-only FPP · 3× excerpts",
+    mp4: "./media/fpp-rollouts.mp4",
+    poster: "./media/fpp-rollouts.jpg",
+    duration: "0:10",
+  },
 ];
