@@ -149,7 +149,6 @@ dd { margin-top: .14rem; }
 .project sub { line-height: 0; }
 .gallery, .project > figure { grid-area: 1 / 1; }
 #visual-memory p + p { margin-top: .55rem; }
-.fpp-links { font-size: .94rem; color: var(--muted); }
 #lab-robot { row-gap: 1rem; }
 #lab-robot > figure { grid-row: 1 / 3; }
 .project > .event-photos {
