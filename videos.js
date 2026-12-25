@@ -2,10 +2,10 @@
 window.robotVideos = [
   {
     project: "lab-robot",
-    title: "Anomaly detection · 4×",
-    mp4: "./media/scibot.mp4",
-    poster: "./media/scibot.jpg",
-    duration: "0:35",
+    title: "Anomaly detection · 3×",
+    mp4: "./media/scibot-cycle.mp4",
+    poster: "./media/scibot-cycle.jpg",
+    duration: "1:22",
   },
   {
     project: "plate-transfer",
@@ -16,10 +16,10 @@ window.robotVideos = [
   },
   {
     project: "plate-placement",
-    title: "Instrument loading",
-    mp4: "./media/instrument.mp4",
-    poster: "./media/instrument.jpg",
-    duration: "0:09",
+    title: "Full workflow · 10×",
+    mp4: "./media/bota-workflow.mp4",
+    poster: "./media/bota-workflow.jpg",
+    duration: "1:55",
   },
   {
     project: "plate-placement",
